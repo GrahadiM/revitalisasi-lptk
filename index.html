@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth antialiased">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Revitalisasi LPTK — Unggul, Adaptif, dan Berdampak</title>
+    <meta name="description"
+        content="Program revitalisasi LPTK untuk meningkatkan kualitas pendidikan guru, penguatan akreditasi, dan daya saing global menuju ekosistem pendidikan tinggi yang transformatif." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                        display: ['"DM Sans"', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        dikti: {
+                            navy: '#0b3473',
+                            deep: '#071f59',
+                            blue: '#1f5cbb',
+                            bright: '#2879e8',
+                            amber: '#ffca55',
+                            surface: '#f2f6fc',
+                        },
+                    },
+                },
+            },
+        };
+    </script>
+</head>
+
+<body class="min-h-screen bg-white text-slate-900 selection:bg-dikti-bright/20 selection:text-dikti-deep">
+    <!-- Header: Sejajar di Desktop, Dropdown di Mobile -->
+    <header id="top" class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur">
+        <div class="flex h-20 w-full items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
+            <!-- Kiri: Logo & Identitas -->
+            <a href="index.html" class="flex items-center space-x-2">
+                <img src="http://revitalisasilptk.kemdiktisaintek.go.id/images/logo-tutwuri.webp" alt="Logo Tutwuri"
+                    class="h-12 w-auto" loading="lazy">
+                <img src="http://revitalisasilptk.kemdiktisaintek.go.id/images/logo-diktisaintek.png"
+                    alt="Logo DIKTISAINTEK Berdampak" class="h-12 w-auto" loading="lazy">
+            </a>
+
+            <!-- Tengah-Kanan: Navigasi Sejajar Desktop (xl ke atas) -->
+            <nav aria-label="Navigasi Utama" class="hidden items-center gap-1 xl:flex xl:gap-2">
+                <a href="#beranda"
+                    class="rounded-sm bg-dikti-surface px-3.5 py-2 text-sm font-bold text-dikti-bright transition hover:bg-blue-100/70">
+                    Beranda
+                </a>
+                <a href="#capaian"
+                    class="rounded-sm px-3.5 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-dikti-deep">
+                    Capaian
+                </a>
+                <a href="#fokus-program"
+                    class="rounded-sm px-3.5 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-dikti-deep">
+                    Fokus Program
+                </a>
+                <a href="#berita"
+                    class="rounded-sm px-3.5 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-dikti-deep">
+                    Berita
+                </a>
+                <a href="#program-project"
+                    class="rounded-sm px-3.5 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-dikti-deep">
+                    Program & Project
+                </a>
+                <a href="#lini-masa"
+                    class="rounded-sm px-3.5 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-dikti-deep">
+                    Lini Masa
+                </a>
+                <a href="#lptk-penerima"
+                    class="ml-2 inline-flex items-center gap-1.5 rounded-sm bg-dikti-bright px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-dikti-blue">
+                    LPTK Penerima <span aria-hidden="true">→</span>
+                </a>
+            </nav>
+
+            <!-- Tombol Menu Dropdown Mobile (< lg) -->
+            <div class="relative xl:hidden" id="mobile-dropdown-wrapper">
+                <button id="mobile-menu-button" type="button" aria-expanded="false" aria-haspopup="true"
+                    aria-controls="mobile-dropdown-menu"
+                    class="inline-flex items-center gap-2 rounded-sm border-2 border-slate-500 bg-white px-3.5 py-2 text-sm font-semibold text-dikti-deep shadow-xs transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-dikti-bright/40">
+                    <span>Menu</span>
+                    <svg id="mobile-menu-chevron" class="h-4 w-4 text-slate-500 transition-transform duration-200"
+                        fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
+
+                <!-- Panel Dropdown Mobile -->
+                <div id="mobile-dropdown-menu" role="menu" aria-labelledby="mobile-menu-button"
+                    class="invisible absolute right-0 mt-2.5 w-64 origin-top-right scale-95 rounded-sm border border-slate-200/90 bg-white p-2 opacity-0 shadow-xl ring-1 ring-black/5 transition-all duration-150">
+                    <a href="#beranda" role="menuitem"
+                        class="mobile-nav-link block rounded-sm bg-dikti-surface px-3.5 py-2.5 text-sm font-bold text-dikti-bright">
+                        Beranda
+                    </a>
+                    <a href="#capaian" role="menuitem"
+                        class="mobile-nav-link mt-0.5 block rounded-sm px-3.5 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100">
+                        Capaian Program
+                    </a>
+                    <a href="#fokus-program" role="menuitem"
+                        class="mobile-nav-link mt-0.5 block rounded-sm px-3.5 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100">
+                        Fokus Program
+                    </a>
+                    <a href="#berita" role="menuitem"
+                        class="mobile-nav-link mt-0.5 block rounded-sm px-3.5 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100">
+                        Berita & Pengumuman
+                    </a>
+                    <a href="#program-project" role="menuitem"
+                        class="mobile-nav-link mt-0.5 block rounded-sm px-3.5 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100">
+                        Program & Project
+                    </a>
+                    <a href="#lini-masa" role="menuitem"
+                        class="mobile-nav-link mt-0.5 block rounded-sm px-3.5 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100">
+                        Lini Masa
+                    </a>
+                    <div class="my-1.5 border-t border-slate-100"></div>
+                    <a href="#lptk-penerima" role="menuitem"
+                        class="mobile-nav-link flex items-center justify-between rounded-sm bg-dikti-bright px-3.5 py-2.5 text-sm font-bold text-white hover:bg-dikti-blue">
+                        <span>Lihat LPTK Penerima</span>
+                        <span aria-hidden="true">→</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="mx-auto w-full space-y-10 px-4 py-6 sm:px-6 lg:space-y-12 lg:px-8 lg:py-8">
+        <!-- Hero Section -->
+        <section id="beranda"
+            class="relative overflow-hidden rounded-lg bg-dikti-navy px-6 py-12 text-white shadow-xl sm:px-12 sm:py-16 lg:px-16 lg:py-20">
+            <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=80"
+                alt="Gedung Kampus Perguruan Tinggi"
+                class="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-25" />
+            <div aria-hidden="true"
+                class="pointer-events-none absolute inset-0 bg-gradient-to-r from-dikti-deep/95 via-dikti-navy/85 to-dikti-bright/65">
+            </div>
+
+            <div class="relative z-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+                <div class="lg:col-span-8">
+                    <h1
+                        class="mt-4 font-display text-3xl font-extrabold leading-tight tracking-tight lg:text-4xl xl:text-5xl">
+                        Bersama Mewujudkan LPTK
+                        <span class="md:hidden text-dikti-amber">Unggul, Adaptif, dan Berdampak</span>
+                        <span class="mt-1 hidden md:block text-dikti-amber">Unggul, Adaptif, dan Berdampak</span>
+                    </h1>
+                    <div class="my-5 h-1 w-28 rounded-lg bg-dikti-amber"></div>
+                    <p class="max-w-2xl text-base text-justify leading-relaxed text-slate-100/95 sm:text-lg">
+                        Revitalisasi LPTK untuk meningkatkan kualitas pendidikan guru, penguatan akreditasi, dan daya
+                        saing global menuju ekosistem pendidikan tinggi yang transformatif.
+                    </p>
+
+                    <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                        <a href="#fokus-program"
+                            class="inline-flex items-center justify-center gap-2 rounded-lg bg-dikti-bright px-6 py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-blue-500">
+                            Tentang Program <span aria-hidden="true">→</span>
+                        </a>
+                        <a href="#lptk-penerima"
+                            class="inline-flex items-center justify-center gap-2 rounded-lg border border-white/40 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-xs transition hover:bg-white/20">
+                            Lihat LPTK Penerima <span aria-hidden="true">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kartu Highlight Visual Desktop -->
+                <div class="hidden lg:col-span-4 lg:block">
+                    <div class="overflow-hidden rounded-sm border border-white/20 bg-white/10 p-3 backdrop-blur-md">
+                        <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=900&q=80"
+                            alt="Diskusi Akademik Perguruan Tinggi" class="h-56 w-full rounded-sm object-cover" />
+                        <div class="mt-3 px-1">
+                            <p class="text-xs font-bold uppercase tracking-wider text-dikti-amber">
+                                Transformasi Pendidikan Guru
+                            </p>
+                            <p class="mt-1 text-xs leading-relaxed text-slate-100/90">
+                                Sinergi penguatan tata kelola, kurikulum PPG, dan akreditasi unggul berstandar
+                                internasional.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Capaian / Statistics -->
+        <section id="capaian"
+            class="rounded-lg border border-slate-200/80 bg-gradient-to-b from-dikti-surface/80 to-white p-5 shadow-xs sm:p-8">
+            <div class="mb-6">
+                <h2 class="font-display text-xl font-bold tracking-tight text-dikti-deep sm:text-2xl">
+                    Capaian Program Revitalisasi
+                </h2>
+                <p class="mt-1 text-sm text-slate-500">
+                    Indikator utama penyaluran bantuan dan pelaksanaan monitoring evaluasi.
+                </p>
+            </div>
+
+            <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
+                <li
+                    class="flex items-start gap-3.5 rounded-lg border border-slate-200/80 bg-white p-4 shadow-xs transition hover:-translate-y-0.5 hover:shadow-md">
+                    <span
+                        class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-dikti-bright">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                        </svg>
+                    </span>
+                    <div class="min-w-0">
+                        <strong class="block font-display text-2xl font-extrabold text-dikti-bright">17</strong>
+                        <p class="mt-0.5 text-xs font-medium leading-snug text-slate-600">
+                            LPTK Penerima Bantuan 2025
+                        </p>
+                    </div>
+                </li>
+
+                <li
+                    class="flex items-start gap-3.5 rounded-lg border border-slate-200/80 bg-white p-4 shadow-xs transition hover:-translate-y-0.5 hover:shadow-md">
+                    <span
+                        class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </span>
+                    <div class="min-w-0">
+                        <strong class="block font-display text-2xl font-extrabold text-emerald-600">100%</strong>
+                        <p class="mt-0.5 text-xs font-medium leading-snug text-slate-600">
+                            Dana Disalurkan (Ags 2025)
+                        </p>
+                    </div>
+                </li>
+
+                <li
+                    class="flex items-start gap-3.5 rounded-lg border border-slate-200/80 bg-white p-4 shadow-xs transition hover:-translate-y-0.5 hover:shadow-md">
+                    <span
+                        class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-500">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                        </svg>
+                    </span>
+                    <div class="min-w-0">
+                        <strong class="block font-display text-2xl font-extrabold text-amber-500">100%</strong>
+                        <p class="mt-0.5 text-xs font-medium leading-snug text-slate-600">
+                            Instrumen Monev Telah Disiapkan
+                        </p>
+                    </div>
+                </li>
+
+                <li
+                    class="flex items-start gap-3.5 rounded-lg border border-slate-200/80 bg-white p-4 shadow-xs transition hover:-translate-y-0.5 hover:shadow-md">
+                    <span
+                        class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-purple-50 text-purple-600">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                    </span>
+                    <div class="min-w-0">
+                        <strong class="block font-display text-2xl font-extrabold text-purple-600">2 Tahap</strong>
+                        <p class="mt-0.5 text-xs font-medium leading-snug text-slate-600">
+                            Monev Lapangan Sept - Okt 2025
+                        </p>
+                    </div>
+                </li>
+
+                <li
+                    class="flex items-start gap-3.5 rounded-lg border border-slate-200/80 bg-white p-4 shadow-xs transition hover:-translate-y-0.5 hover:shadow-md sm:col-span-2 lg:col-span-1">
+                    <span
+                        class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-sky-50 text-sky-600">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                        </svg>
+                    </span>
+                    <div class="min-w-0">
+                        <strong class="block font-display text-xl font-extrabold text-sky-600">Mendorong</strong>
+                        <p class="mt-0.5 text-xs font-medium leading-snug text-slate-600">
+                            Akreditasi Unggul dan Daya Saing Global
+                        </p>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Fokus Program & Berita -->
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+            <!-- Fokus Program -->
+            <section id="fokus-program" class="rounded-lg bg-dikti-surface p-6 sm:p-8 lg:col-span-8">
+                <div class="mb-6">
+                    <h2 class="font-display text-2xl font-bold tracking-tight text-dikti-deep sm:text-3xl">
+                        Fokus Program Revitalisasi LPTK
+                    </h2>
+                    <p class="mt-1 text-sm text-slate-600">
+                        Empat pilar utama penguatan mutu kelembagaan dan pendidikan profesi guru.
+                    </p>
+                </div>
+
+                <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <li
+                        class="group rounded-lg border border-blue-100 bg-white p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-dikti-bright/50 hover:shadow-md">
+                        <a href="#lptk-penerima" class="flex h-full flex-col">
+                            <span
+                                class="mb-4 flex h-11 w-11 items-center justify-center rounded-sm bg-blue-50 text-dikti-bright ring-1 ring-blue-100">
+                                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                                </svg>
+                            </span>
+                            <h3 class="font-display text-base font-bold text-dikti-bright group-hover:underline">
+                                Peningkatan Kualitas PPG
+                            </h3>
+                            <p class="mt-1.5 text-sm leading-relaxed text-slate-600">
+                                Memperkuat kualitas LPTK dalam penyelenggaraan Pendidikan Profesi Guru.
+                            </p>
+                        </a>
+                    </li>
+
+                    <li
+                        class="rounded-lg border border-blue-100 bg-white p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md">
+                        <span
+                            class="mb-4 flex h-11 w-11 items-center justify-center rounded-sm bg-emerald-50 text-emerald-600 ring-1 ring-emerald-100">
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+                            </svg>
+                        </span>
+                        <h3 class="font-display text-base font-bold text-emerald-700">
+                            Akreditasi Program Studi
+                        </h3>
+                        <p class="mt-1.5 text-sm leading-relaxed text-slate-600">
+                            Mendorong peningkatan akreditasi prodi kependidikan menuju Unggul.
+                        </p>
+                    </li>
+
+                    <li
+                        class="rounded-lg border border-blue-100 bg-white p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-purple-300 hover:shadow-md">
+                        <span
+                            class="mb-4 flex h-11 w-11 items-center justify-center rounded-sm bg-purple-50 text-purple-600 ring-1 ring-purple-100">
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                            </svg>
+                        </span>
+                        <h3 class="font-display text-base font-bold text-purple-700">
+                            Akreditasi Institusi Unggul
+                        </h3>
+                        <p class="mt-1.5 text-sm leading-relaxed text-slate-600">
+                            Meningkatkan kualitas LPTK menuju Akreditasi Institusi Unggul.
+                        </p>
+                    </li>
+
+                    <li
+                        class="rounded-lg border border-blue-100 bg-white p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-sky-300 hover:shadow-md">
+                        <span
+                            class="mb-4 flex h-11 w-11 items-center justify-center rounded-sm bg-sky-50 text-sky-700 ring-1 ring-sky-100">
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </span>
+                        <h3 class="font-display text-base font-bold text-sky-800">
+                            Roadmap menuju LPTK Berkelas Dunia
+                        </h3>
+                        <p class="mt-1.5 text-sm leading-relaxed text-slate-600">
+                            Penyusunan peta jalan untuk mewujudkan LPTK yang adaptif dan berdaya saing.
+                        </p>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Berita & Pengumuman -->
+            <section id="berita"
+                class="flex flex-col justify-between rounded-lg bg-dikti-surface p-6 sm:p-7 lg:col-span-4">
+                <div>
+                    <div class="mb-4 flex items-center justify-between gap-2">
+                        <h2 class="font-display text-xl font-bold tracking-tight text-dikti-deep sm:text-2xl">
+                            Berita & Pengumuman
+                        </h2>
+                    </div>
+
+                    <div class="space-y-3">
+                        <article class="flex items-start gap-3 border-b border-blue-200/70 pb-3">
+                            <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=300&q=80"
+                                alt="SP2D Bantuan Revitalisasi LPTK"
+                                class="h-16 w-20 shrink-0 rounded-sm object-cover" />
+                            <div class="min-w-0">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span
+                                        class="rounded bg-dikti-bright px-1.5 py-0.5 text-[10px] font-bold text-white">
+                                        Berita
+                                    </span>
+                                    <time class="text-[11px] font-medium text-dikti-blue">30 Juni 2026</time>
+                                </div>
+                                <h3
+                                    class="mt-1 line-clamp-2 font-display text-xs font-bold leading-snug text-dikti-deep">
+                                    SP2D Bantuan Revitalisasi LPTK 2026
+                                </h3>
+                                <p class="mt-0.5 line-clamp-1 text-[11px] text-slate-600">
+                                    Telah terbit per 30 Juni 2026.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="flex items-start gap-3 border-b border-blue-200/70 pb-3">
+                            <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=300&q=80"
+                                alt="Sosialisasi Pelaksanaan Monev"
+                                class="h-16 w-20 shrink-0 rounded-sm object-cover" />
+                            <div class="min-w-0">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="rounded bg-emerald-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
+                                        Pengumuman
+                                    </span>
+                                    <time class="text-[11px] font-medium text-dikti-blue">15 Mei 2026</time>
+                                </div>
+                                <h3
+                                    class="mt-1 line-clamp-2 font-display text-xs font-bold leading-snug text-dikti-deep">
+                                    Sosialisasi Pelaksanaan Monev Revitalisasi LPTK Tahun 2026
+                                </h3>
+                                <p class="mt-0.5 line-clamp-1 text-[11px] text-slate-600">
+                                    Sosialisasi pelaksanaan monitoring dan evaluasi program.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="flex items-start gap-3">
+                            <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=300&q=80"
+                                alt="17 LPTK Penerima Bantuan" class="h-16 w-20 shrink-0 rounded-sm object-cover" />
+                            <div class="min-w-0">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span
+                                        class="rounded bg-dikti-bright px-1.5 py-0.5 text-[10px] font-bold text-white">
+                                        Berita
+                                    </span>
+                                    <time class="text-[11px] font-medium text-dikti-blue">10 Mei 2026</time>
+                                </div>
+                                <h3
+                                    class="mt-1 line-clamp-2 font-display text-xs font-bold leading-snug text-dikti-deep">
+                                    17 LPTK Penerima Bantuan Revitalisasi Tahun 2025
+                                </h3>
+                                <p class="mt-0.5 line-clamp-1 text-[11px] text-slate-600">
+                                    Informasi LPTK penerima bantuan revitalisasi tahun 2025.
+                                </p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="mt-5 border-t border-blue-200/70 pt-3">
+                    <a href="#berita"
+                        class="inline-flex items-center gap-1.5 text-xs font-bold text-dikti-blue hover:underline">
+                        Lihat semua berita <span aria-hidden="true">→</span>
+                    </a>
+                </div>
+            </section>
+        </div>
+
+        <!-- Program & Project -->
+        <div id="program-project" class="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <!-- Program -->
+            <section
+                class="rounded-lg bg-gradient-to-br from-slate-800 via-dikti-navy to-dikti-deep p-6 text-white shadow-sm sm:p-8">
+                <h2 class="font-display text-2xl font-bold tracking-tight">Program</h2>
+                <p class="mt-1 text-sm text-slate-300">Pilih program yang sesuai</p>
+
+                <div class="mt-5">
+                    <a href="#program-project"
+                        class="group block rounded-sm border border-white/15 bg-white/10 p-5 backdrop-blur-xs transition hover:border-dikti-amber/60 hover:bg-white/15">
+                        <div class="flex items-start gap-4">
+                            <span
+                                class="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm bg-white/15 font-display text-sm font-extrabold tracking-wider text-dikti-amber">
+                                PO
+                            </span>
+                            <div class="min-w-0 flex-1">
+                                <h3
+                                    class="font-display text-base font-bold leading-snug text-white group-hover:text-dikti-amber">
+                                    Portal Direktorat Strategi dan Sistem Pembelajaran Transformatif PPG
+                                </h3>
+                                <p class="mt-2 text-xs font-medium text-slate-300">
+                                    1 project · Terbit
+                                </p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Project -->
+            <section class="rounded-lg bg-dikti-surface p-6 shadow-sm sm:p-8">
+                <h2 class="font-display text-2xl font-bold tracking-tight text-dikti-deep">Project</h2>
+                <p class="mt-1 text-sm text-slate-500">Pilih project yang sesuai</p>
+
+                <div class="mt-5">
+                    <a href="#program-project"
+                        class="group flex h-full flex-col rounded-sm border border-blue-100 border-t-4 border-t-dikti-bright bg-white p-5 shadow-xs transition hover:-translate-y-0.5 hover:shadow-md">
+                        <div class="flex items-center gap-3.5">
+                            <span
+                                class="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm bg-blue-50 font-display text-sm font-extrabold text-dikti-bright">
+                                26
+                            </span>
+                            <h3 class="font-display text-base font-bold text-dikti-deep group-hover:text-dikti-bright">
+                                Peningkatan Kualitas LPTK Tahun 2026
+                            </h3>
+                        </div>
+                        <p class="mt-3 text-xs text-slate-500">
+                            Tahun 2026 · Terbit · 9 Apr 2026
+                        </p>
+                        <span class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-dikti-bright">
+                            Selengkapnya <span aria-hidden="true">↗</span>
+                        </span>
+                    </a>
+                </div>
+            </section>
+        </div>
+
+        <!-- Lini Masa -->
+        <section id="lini-masa" class="rounded-lg border border-slate-200/80 bg-white p-6 shadow-xs sm:p-8">
+            <div class="mb-6">
+                <h2 class="font-display text-2xl font-bold tracking-tight text-dikti-deep">
+                    Lini Masa
+                </h2>
+                <p class="mt-1 text-sm text-slate-500">
+                    Tahapan pelaksanaan program revitalisasi LPTK.
+                </p>
+            </div>
+
+            <ol class="relative ml-3 space-y-6 border-l-2 border-slate-200 pl-6">
+                <li class="relative">
+                    <span
+                        class="absolute -left-[31px] top-1 h-3.5 w-3.5 rounded-full border-2 border-dikti-bright bg-white"></span>
+                    <p class="text-xs font-bold uppercase tracking-wider text-dikti-bright">2026</p>
+                    <div class="mt-1 flex flex-wrap items-center gap-2.5">
+                        <h3 class="font-display text-base font-bold text-slate-900">Kegiatan 1</h3>
+                        <span
+                            class="rounded-sm bg-blue-50 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-dikti-bright">
+                            Akan datang
+                        </span>
+                    </div>
+                    <p class="mt-1 text-sm text-slate-600">
+                        Pelaksanaan penguatan tata kelola program studi kependidikan dan pendampingan akreditasi unggul.
+                    </p>
+                </li>
+
+                <li class="relative">
+                    <span
+                        class="absolute -left-[31px] top-1 h-3.5 w-3.5 rounded-full border-2 border-slate-300 bg-white"></span>
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-500">2027</p>
+                    <div class="mt-1 flex flex-wrap items-center gap-2.5">
+                        <h3 class="font-display text-base font-bold text-slate-900">Kegiatan 2</h3>
+                        <span
+                            class="rounded-sm bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-slate-600">
+                            Akan datang
+                        </span>
+                    </div>
+                    <p class="mt-1 text-sm text-slate-600">
+                        Evaluasi dampak transformasi LPTK dan akselerasi kerja sama internasional.
+                    </p>
+                </li>
+            </ol>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="lptk-penerima" class="mt-12 bg-dikti-navy text-white">
+        <div class="w-full px-4 py-12 sm:px-6 lg:px-10">
+            <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+                <div class="lg:col-span-4">
+                    <strong class="font-display text-lg font-extrabold tracking-tight">
+                        REVITALISASI LPTK
+                    </strong>
+                    <p class="mt-2 text-sm leading-relaxed text-slate-200/85">
+                        Program revitalisasi untuk memperkuat pendidikan tenaga kependidikan Indonesia.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 gap-3.5 md:grid-cols-2 lg:col-span-8 xl:grid-cols-4">
+                    <a href="#top"
+                        class="flex items-start gap-3.5 rounded-sm border border-white/15 bg-white/5 p-4 transition hover:border-white/35 hover:bg-white/10">
+                        <span
+                            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-white/10 text-dikti-amber">
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                        </span>
+                        <div>
+                            <h3 class="font-display text-sm font-bold text-white">Panduan & Dokumen</h3>
+                            <p class="mt-0.5 text-xs text-slate-200/80">Unduh dokumen terkait program</p>
+                        </div>
+                    </a>
+
+                    <a href="#top"
+                        class="flex items-start gap-3.5 rounded-sm border border-white/15 bg-white/5 p-4 transition hover:border-white/35 hover:bg-white/10">
+                        <span
+                            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-white/10 text-dikti-amber">
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                            </svg>
+                        </span>
+                        <div>
+                            <h3 class="font-display text-sm font-bold text-white">Monev Online</h3>
+                            <p class="mt-0.5 text-xs text-slate-200/80">Sistem monitoring dan evaluasi</p>
+                        </div>
+                    </a>
+
+                    <a href="#top"
+                        class="flex items-start gap-3.5 rounded-sm border border-white/15 bg-white/5 p-4 transition hover:border-white/35 hover:bg-white/10">
+                        <span
+                            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-white/10 text-dikti-amber">
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            </svg>
+                        </span>
+                        <div>
+                            <h3 class="font-display text-sm font-bold text-white">Kontak Kami</h3>
+                            <p class="mt-0.5 text-xs text-slate-200/80">Hubungi tim Revitalisasi LPTK</p>
+                        </div>
+                    </a>
+
+                    <a href="#top"
+                        class="flex items-start gap-3.5 rounded-sm border border-white/15 bg-white/5 p-4 transition hover:border-white/35 hover:bg-white/10">
+                        <span
+                            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-white/10 text-dikti-amber">
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </span>
+                        <div>
+                            <h3 class="font-display text-sm font-bold text-white">FAQ</h3>
+                            <p class="mt-0.5 text-xs text-slate-200/80">Pertanyaan yang sering diajukan</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="mt-10 border-t border-white/20 pt-5 text-center text-xs text-slate-200/75">
+                © Revitalisasi LPTK. Kementerian Pendidikan Tinggi, Sains, dan Teknologi.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script Interaksi Dropdown Mobile -->
+    <script>
+        (function () {
+            const wrapper = document.getElementById("mobile-dropdown-wrapper");
+            const button = document.getElementById("mobile-menu-button");
+            const menu = document.getElementById("mobile-dropdown-menu");
+            const chevron = document.getElementById("mobile-menu-chevron");
+            const links = document.querySelectorAll(".mobile-nav-link");
+
+            if (!wrapper || !button || !menu) return;
+
+            function setMenuState(isOpen) {
+                button.setAttribute("aria-expanded", String(isOpen));
+                if (isOpen) {
+                    menu.classList.remove("invisible", "opacity-0", "scale-95");
+                    menu.classList.add("visible", "opacity-100", "scale-100");
+                    if (chevron) chevron.classList.add("rotate-180");
+                } else {
+                    menu.classList.add("invisible", "opacity-0", "scale-95");
+                    menu.classList.remove("visible", "opacity-100", "scale-100");
+                    if (chevron) chevron.classList.remove("rotate-180");
+                }
+            }
+
+            button.addEventListener("click", function (event) {
+                event.stopPropagation();
+                const isOpen = button.getAttribute("aria-expanded") === "true";
+                setMenuState(!isOpen);
+            });
+
+            links.forEach(function (link) {
+                link.addEventListener("click", function () {
+                    setMenuState(false);
+                });
+            });
+
+            document.addEventListener("click", function (event) {
+                if (!wrapper.contains(event.target)) {
+                    setMenuState(false);
+                }
+            });
+
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape") {
+                    setMenuState(false);
+                }
+            });
+        })();
+    </script>
+</body>
+
+</html>
